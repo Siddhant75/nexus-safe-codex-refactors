@@ -29,7 +29,7 @@ The worktree is separate from the guided sample’s primary checkout throughout 
 
 ### Portable release (no rebuild)
 
-Download `Nexus-<version>-win-x64.zip` from the project release, extract it, then run `Nexus.exe`. The portable Windows x64 build bundles the guided demo assets, so judges can test the graph, contract, isolated proposal worktree, proof panel, and reset flow without installing Node.js or cloning this repository.
+[Download the latest portable Windows x64 build](https://github.com/Siddhant75/nexus-safe-codex-refactors/releases/latest), extract `Nexus-<version>-win-x64.zip`, then run `Nexus.exe`. The portable build bundles the guided demo assets, so judges can test the graph, contract, isolated proposal worktree, proof panel, and reset flow without installing Node.js or cloning this repository.
 
 The direct Codex button is optional. If Codex CLI is not installed or signed in, Nexus keeps the manual handoff path available.
 
@@ -52,7 +52,17 @@ The artifact is written to `release/`.
 
 ## Codex and GPT-5.6
 
-Nexus was designed, implemented, and tested with **GPT-5.6/Codex** during OpenAI Build Week. Its product workflow makes Codex execution observable and reviewable rather than treating an assistant response as proof.
+### How I collaborated with Codex
+
+During OpenAI Build Week, I used Codex with GPT-5.6 to turn the initial graph-viewer concept into a supervised refactor workflow. It accelerated the key decisions that define Nexus:
+
+- **Product:** focus on one developer decision - whether a proposed refactor is safe to merge - instead of an autonomous multi-agent system or generic graph visualizer.
+- **Engineering:** keep repository analysis local in Electron, bound each refactor with an explicit contract and isolated Git worktree, and run Codex in `workspace-write` sandboxing without approval-bypass flags.
+- **Quality:** add deterministic evidence around changed-file scope, architecture-signal deltas, validation freshness, and proposal health so a completed Codex process is not mistaken for proof.
+
+GPT-5.6 was used through Codex while building, reviewing, debugging, and testing Nexus; it is **not** an API dependency of the installed app. For live refactors, Nexus supervises a locally authenticated Codex CLI selected by the developer, so the model available follows that CLI account's entitlement and configuration.
+
+Its product workflow makes Codex execution observable and reviewable rather than treating an assistant response as proof.
 
 At runtime, Nexus detects a locally authenticated standalone Codex CLI and launches `codex exec --json` inside the proposal worktree using **`workspace-write` sandboxing**. Nexus does not require an API key or a paid API integration. It does not use approval-bypass flags, automatic retries, automatic commits, or automatic merges.
 
@@ -84,10 +94,6 @@ npx.cmd tsc --noEmit
 npm.cmd run build
 npm.cmd run package:win
 ```
-
-## OpenAI Build Week
-
-Nexus is submitted in the **Developer Tools** category. The release and demo checklist, including the narrated video beats and required Devpost fields, is in [docs/build-week-submission.md](docs/build-week-submission.md).
 
 ## License
 
