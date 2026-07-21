@@ -1,0 +1,6 @@
+/// <reference types="vite/client" />
+import type { AnalysisResult, CodexAvailability, HandoffPackage, IssueDrivenTaskRequest, RefactorTask, RepositoryIntake, RepositoryReadiness, TaskReview } from '../../shared/types'
+declare global {
+  interface Window { nexus: { analyzeDemo(): Promise<AnalysisResult>; resetDemo(): Promise<AnalysisResult | undefined>; chooseFolder(): Promise<AnalysisResult | undefined>; refresh(root: string): Promise<AnalysisResult>; getIntake(root: string): Promise<RepositoryIntake>; getReadiness(root: string): Promise<RepositoryReadiness>; buildHandoff(selectedIds: string[]): Promise<HandoffPackage>; createWorktree(taskId: string): Promise<RefactorTask>; createGuidedTask(): Promise<RefactorTask>; createIssueDrivenTask(request: IssueDrivenTaskRequest): Promise<RefactorTask>; listTasks(): Promise<RefactorTask[]>; reviewTask(taskId: string): Promise<TaskReview>; codexAvailability(): Promise<CodexAvailability>; startCodex(taskId: string): Promise<RefactorTask>; cancelCodex(taskId: string): Promise<RefactorTask>; onAnalysisChanged(callback: (analysis: AnalysisResult) => void): () => void; onTaskChanged(callback: (task: RefactorTask) => void): () => void } }
+}
+export {}

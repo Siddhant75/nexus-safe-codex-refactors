@@ -1,0 +1,68 @@
+{
+  "name": "nexus-safe-codex-refactors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Visual supervision for safe, reviewable Codex refactors.",
+  "author": "Nexus contributors",
+  "license": "MIT",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "test": "vitest run",
+    "package:win": "npm.cmd run build && electron-builder --win zip --x64"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "chokidar": "latest",
+    "cytoscape": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "typescript": "^5.7.3"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "electron": "^43.1.1",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "latest",
+    "vite": "^7.3.0",
+    "vitest": "^3.2.4"
+  },
+  "build": {
+    "appId": "com.nexus.safe-codex-refactors",
+    "productName": "Nexus",
+    "electronDist": "node_modules/electron/dist",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "demo",
+        "to": "demo",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "artifactName": "Nexus-${version}-win-x64.${ext}",
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}

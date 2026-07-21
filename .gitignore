@@ -1,0 +1,13 @@
+node_modules/
+out/
+release/
+coverage/
+.vite/
+.worktrees/
+worktrees/
+*.log
+*.tmp
+*.tsbuildinfo
+nexus-guided-demo*/
+nexus-*-worktrees/
+nexus_project_context.md
