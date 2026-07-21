@@ -11,3 +11,19 @@ worktrees/
 nexus-guided-demo*/
 nexus-*-worktrees/
 nexus_project_context.md
+docs/build-week-submission.md
+
+# Local configuration / secrets
+.env
+.env.*
+!.env.example
+
+# OS and crash artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.dmp
+
+# Optional browser-test reports if introduced later
+test-results/
+playwright-report/
