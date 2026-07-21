@@ -11,7 +11,7 @@
     "build": "electron-vite build",
     "preview": "electron-vite preview",
     "test": "vitest run",
-    "package:win": "npm.cmd run build && electron-builder --win zip --x64"
+    "package:win": "npm.cmd run build && node scripts/package-win.cjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.4",
